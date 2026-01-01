@@ -1,0 +1,241 @@
+{
+  "healthcare_call_example": {
+    "description": "Complete healthcare call scenario with Agent and Customer interactions",
+    "call_id": "healthcare_call_001",
+    
+    "step_1_start_call": {
+      "endpoint": "POST /api/calls/start",
+      "payload": {
+        "call_id": "healthcare_call_001"
+      }
+    },
+    
+    "step_2_agent_greeting": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "Hello, thank you for calling Medix Healthcare Services. This is Sarah speaking. How can I assist you today?",
+        "speaker": "Agent"
+      }
+    },
+    
+    "step_3_customer_response": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "Hi, I'm calling to schedule an appointment for my annual checkup.",
+        "speaker": "Customer"
+      }
+    },
+    
+    "step_4_agent_verification": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "I'd be happy to help you schedule that appointment. Before we proceed, may I please have your name and date of birth for verification?",
+        "speaker": "Agent"
+      }
+    },
+    
+    "step_5_customer_info": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "Sure, my name is John Smith and my date of birth is March 15th, 1985.",
+        "speaker": "Customer"
+      }
+    },
+    
+    "step_6_agent_confirmation": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "Thank you, Mr. Smith. I've verified your information. I can schedule your annual checkup. We have availability next Tuesday at 2:00 PM or Thursday at 10:00 AM. Which would work better for you?",
+        "speaker": "Agent"
+      }
+    },
+    
+    "step_7_customer_preference": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "Tuesday at 2 PM sounds good. Do I need to bring anything with me?",
+        "speaker": "Customer"
+      }
+    },
+    
+    "step_8_agent_instructions": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "Perfect! I've scheduled your appointment for Tuesday, January 7th at 2:00 PM with Dr. Johnson. Please bring a valid ID, your insurance card, and a list of any current medications. Please arrive 15 minutes early for check-in. Is there anything else I can help you with today?",
+        "speaker": "Agent"
+      }
+    },
+    
+    "step_9_customer_closing": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "No, that's all. Thank you so much for your help!",
+        "speaker": "Customer"
+      }
+    },
+    
+    "step_10_agent_final": {
+      "endpoint": "POST /api/calls/text",
+      "payload": {
+        "call_id": "healthcare_call_001",
+        "text": "You're very welcome, Mr. Smith. We look forward to seeing you on Tuesday. Have a wonderful day and take care!",
+        "speaker": "Agent"
+      }
+    },
+    
+    "step_11_end_call": {
+      "endpoint": "POST /api/calls/end",
+      "payload": {
+        "call_id": "healthcare_call_001"
+      }
+    }
+  },
+  
+  "alternative_scenarios": {
+    "scenario_1_health_inquiry": {
+      "description": "Customer calling for health information",
+      "call_id": "healthcare_call_002",
+      "segments": [
+        {
+          "text": "Good morning, thank you for calling Medix Healthcare. This is Dr. Emily Martinez. How may I assist you today?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Hello, I have a question about my recent lab results. I received them in the mail but I'm not sure what some of the values mean.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "I understand your concern. To discuss your lab results, I'll need to verify your identity first. Can you please provide your full name and date of birth?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Yes, it's Maria Rodriguez, born June 20th, 1990.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Thank you, Ms. Rodriguez. I've verified your information. I can see your lab results in your file. Which specific values would you like me to explain?",
+          "speaker": "Agent"
+        }
+      ]
+    },
+    
+    "scenario_2_prescription_refill": {
+      "description": "Customer requesting prescription refill",
+      "call_id": "healthcare_call_003",
+      "segments": [
+        {
+          "text": "Hello, this is Medix Pharmacy. My name is James. How can I help you today?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Hi, I need to refill my blood pressure medication. The prescription number is RX-456789.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "I can help you with that refill. For security purposes, may I have your name and date of birth?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Of course. It's Robert Chen, date of birth is September 12th, 1978.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Thank you, Mr. Chen. I've located your prescription. It will be ready for pickup in 30 minutes. Is there anything else I can assist you with?",
+          "speaker": "Agent"
+        }
+      ]
+    },
+    
+    "scenario_3_insurance_verification": {
+      "description": "Customer calling about insurance coverage",
+      "call_id": "healthcare_call_004",
+      "segments": [
+        {
+          "text": "Good afternoon, Medix Healthcare Services. This is Lisa speaking. How may I assist you?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Hi, I want to verify if my insurance covers a specific procedure. I have Blue Cross Blue Shield.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "I'd be happy to help verify your insurance coverage. To access your information, I'll need to verify your identity. Can you provide your full name and member ID?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Sure, my name is Jennifer Williams and my member ID is BCBS-987654321.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Thank you, Ms. Williams. I've verified your coverage. What specific procedure would you like me to check coverage for?",
+          "speaker": "Agent"
+        }
+      ]
+    },
+    
+    "scenario_4_emergency_followup": {
+      "description": "Follow-up call after emergency visit",
+      "call_id": "healthcare_call_005",
+      "segments": [
+        {
+          "text": "Hello, this is Medix Healthcare calling for a follow-up. May I speak with David Thompson?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "This is David. How can I help you?",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Hi Mr. Thompson, this is Nurse Amanda from Medix. We're calling to follow up on your visit to our emergency department last week. How are you feeling?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "I'm feeling much better, thank you for asking. The medication you prescribed is working well.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "That's wonderful to hear. Are you experiencing any side effects or concerns with the medication?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "No, everything seems fine. I'm just following the instructions you gave me.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Excellent. If you have any questions or concerns, please don't hesitate to call us. Have a great day!",
+          "speaker": "Agent"
+        }
+      ]
+    }
+  },
+  
+  "quick_test_payloads": {
+    "minimal_test": {
+      "start": {
+        "call_id": "test_001"
+      },
+      "agent_greeting": {
+        "call_id": "test_001",
+        "text": "Hello, thank you for calling Medix Healthcare. This is Sarah. How can I help you?",
+        "speaker": "Agent"
+      },
+      "customer_response": {
+        "call_id": "test_001",
+        "text": "Hi, I need to schedule an appointment.",
+        "speaker": "Customer"
+      },
+      "end": {
+        "call_id": "test_001"
+      }
+    }
+  }
+}
+
